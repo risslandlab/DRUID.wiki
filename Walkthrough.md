@@ -1,17 +1,17 @@
 # Walkthrough
 
-1. <a href="#prerequisities">Prerequisites</a>
-1. <a href="#gtf">GTFs</a>
+* [GTFs](####GTFs)
+* [Prerequisites](####Prerequisites)
 
-<a name="what" />
+#### GTFs
+
+cheesesteakjimmys
+
 #### Prerequisites?
 
 All your bases are belong to us.
 
-<a name="usage" />
-#### GTFs
 
-cheesesteakjimmys
 
 
 
