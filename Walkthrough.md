@@ -1,8 +1,8 @@
 # Walkthrough
 
-* [Prerequisites](####Prerequisites)
-* [GTFs](####GTFs)
-* [preDRUID](####preDRUID)
+* [Prerequisites](#Prerequisites)
+* [GTFs](#GTFs)
+* [preDRUID](#preDRUID)
 
 #### Prerequisites?
 
@@ -33,7 +33,7 @@ GTF_INTRON | path to gtf with intronic coordinates (preferably the one generated
 GENOME_SIZES | path to table of genome sizes created above
 BAM_PATH | path to directory containing bam files
 
-Once the variables are set the preDRUID script can be run called without any parameters:
+Once the variables are set the preDRUID script can be run without any parameters:
 
 ```shell
 $ path/to/DRUID/preDRUID.sh
