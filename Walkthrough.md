@@ -23,6 +23,12 @@ $ cut -f1,2 example.fa.fai | sort -k1,1 > sizes.genome
 The use of this script is not a requirement, however, any gtf used should conform to the UCSC style.
 
 #### preDRUID
+
+First Header | Second Header
+------------ | -------------
+Content from cell 1 | Content from cell 2
+Content in the first column | Content in the second column
+
 One the above steps are completed four shell variables need to be set and exported:
 Variable | Description
 -------- | -----------
