@@ -24,18 +24,20 @@ The use of this script is not a requirement, however, any gtf used should confor
 
 #### preDRUID
 
-First Header | Second Header
------------- | -------------
-Content from cell 1 | Content from cell 2
-Content in the first column | Content in the second column
-
-One the above steps are completed four shell variables need to be set and exported:
+Once the above steps are completed four shell variables need to be set and exported:
 
 Variable | Description
 -------- | -----------
 GTF_NO_EXON | path to gtf with exonic coordinates (preferably the one generated using [processGTF.R](https://github.com/risslandlab/DRUID/blob/master/processGTF.R)
 GTF_INTRON | path to gtf with intronic coordinates (preferably the one generated using [processGTF.R](https://github.com/risslandlab/DRUID/blob/master/processGTF.R)
 GENOME_SIZES | path to table of genome sizes created above
-BAM_PATH | path to directory 
+BAM_PATH | path to directory containing bam files
 
+Once the variables are set the preDRUID script can be run called without any parameters:
+
+```shell
+$ path/to/DRUID/preDRUID.sh
+```
+
+This should create a folder called *intersect* in the present working directory. The folder will contain numerous csv files which will be merged together at a subsequent step.
 
