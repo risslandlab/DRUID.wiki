@@ -1,9 +1,9 @@
 # Walkthrough
 
-* [Prerequisites](#### Prerequisites)
-* [GTFs](#### GTFs)
-* [preDRUID](#### preDRUID)
-* [DRUID](#### DRUID)
+* [Prerequisites](####prerequisites)
+* [GTFs](####gtfs)
+* [preDRUID](####predruid)
+* [DRUID](####druid)
 
 #### Prerequisites?
 
