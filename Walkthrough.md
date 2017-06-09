@@ -24,11 +24,11 @@ The use of this script is not a requirement, however, any gtf used should confor
 
 #### preDRUID
 One the above steps are completed four shell variables need to be set and exported:
-Variable|Description
---------|-----------
-GTF_NO_EXON|path to gtf with exonic coordinates (preferably the one generated using [processGTF.R](https://github.com/risslandlab/DRUID/blob/master/processGTF.R)
-GTF_INTRON|path to gtf with intronic coordinates (preferably the one generated using [processGTF.R](https://github.com/risslandlab/DRUID/blob/master/processGTF.R)
-GENOME_SIZES|path to table of genome sizes created above
-BAM_PATH|path to directory 
+Variable | Description
+-------- | -----------
+GTF_NO_EXON | path to gtf with exonic coordinates (preferably the one generated using [processGTF.R](https://github.com/risslandlab/DRUID/blob/master/processGTF.R)
+GTF_INTRON | path to gtf with intronic coordinates (preferably the one generated using [processGTF.R](https://github.com/risslandlab/DRUID/blob/master/processGTF.R)
+GENOME_SIZES | path to table of genome sizes created above
+BAM_PATH | path to directory 
 
 
