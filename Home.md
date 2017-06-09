@@ -1,7 +1,7 @@
 # DRUID
 
-* [What Is DRUID?](####What_Is_DRUID?)
-* [How to use DRUID?](####How_to_use_DRUID?)
+* [What Is DRUID?](#what-is-druid)
+* [How to use DRUID?](#how-to-use-druid)
 
 #### What Is DRUID?
 
