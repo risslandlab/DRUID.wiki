@@ -44,4 +44,4 @@ This should create a folder called *intersect* in the present working directory.
 
 #### DRUID
 
-blah
+When preDRUID.sh has finished running, half-lives can then be calculated using [DRUID.R](https://github.com/risslandlab/DRUID/blob/master/DRUID.R). This R script provides numerous function definitions and is meant to be run interactively. A brief example section towards the end of the script outlines what information needs to be provided for the calculations to complete successfully.
