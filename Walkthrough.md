@@ -20,6 +20,8 @@ $ samtools faidx example.fa
 $ cut -f1,2 example.fa.fai | sort -k1,1 > sizes.genome
 ```
 
+The use of this script is not a requirement, however, any gtf used should conform to the UCSC style.
+
 #### preDRUID
 
 
