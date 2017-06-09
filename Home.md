@@ -1,9 +1,8 @@
 # DRUID
 
-* <a href="#what">What Is DRUID?</a>
-* <a href="#purpose">How to use DRUID?</a>
+* [What Is DRUID?](####What_Is_DRUID?)
+* [How to use DRUID?](####How_to_use_DRUID?)
 
-<a name="what" />
 #### What Is DRUID?
 
 DRUID (Determination of Rates Using Intron Dynamics) is a pipeline for 
@@ -14,7 +13,6 @@ pipeline uses endogenous introns to normalize time course data and yields more
 reproducible half-lives than other methods, even with datasets that were 
 otherwise unusable
 
-<a name="usage" />
 #### How to use DRUID?
 
 For detailed usage instructions check out the [[Walkthrough]].
