@@ -30,6 +30,7 @@ Content from cell 1 | Content from cell 2
 Content in the first column | Content in the second column
 
 One the above steps are completed four shell variables need to be set and exported:
+
 Variable | Description
 -------- | -----------
 GTF_NO_EXON | path to gtf with exonic coordinates (preferably the one generated using [processGTF.R](https://github.com/risslandlab/DRUID/blob/master/processGTF.R)
