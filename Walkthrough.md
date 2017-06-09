@@ -2,15 +2,25 @@
 
 * [Prerequisites](####Prerequisites)
 * [GTFs](####GTFs)
+* [preDRUID](####preDRUID)
 
 #### Prerequisites?
 
 DRUID is meant to be an addition to standard RNA-seq pipelines. Prior to running DRUID we ensure our sequencing results are of high quality using [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) and then trim/clip our reads using [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic). Since we usually use exogenous whole organism spike-ins we use [STAR](https://github.com/alexdobin/STAR) to map reads to a merged reference genome comprised of multiple species. We use genomes obtained from UCSC using both their [web interface](https://genome.ucsc.edu/]) and [kentUtils](https://github.com/ENCODE-DCC/kentUtils). Genomes are merged by simply appending an organism specific letter, e.g. 'h' for human, to potential non-unique identifiers such as chromosome and gene names, and then concatenating files. Finally, before proceeding to DRUID specific steps, we quantify gene expression using [htseq-count](http://www-huber.embl.de/HTSeq/doc/count.html) of [HTSeq](http://www-huber.embl.de/HTSeq/doc/overview.html).
 
+After following the above pipeline, we are left with STAR alignments in bam format which we place in a single directory, as well as read counts for each gene across the different samples which we merge into a single table.
+
 #### GTFs
 
-cheesesteakjimmys
+Standard RNA-seq analyses usually only consider reads mapping to exons. For DRUID we are interested in reads mapping to intronic regions and so we have to generate a gtf file with intron coordinates. Because of alternative splicing, a region annotated as intronic in one transcript might be exonic in another. To create a gtf file of intron regions that are never identified as potentially exonic we wrote a helper [R script](https://github.com/risslandlab/DRUID/blob/master/processGTF.R) that given a standard gtf file of exons obtained using [genePredToGtf](https://github.com/ENCODE-DCC/kentUtils) outputs a gtf of introns, where the introns are taken from the longest transcript for every gene, and removed if they intersect with any other exon or intron from another gene on the same strand. An additional exon gtf file is also output that removes any exons that overlap on the same strand but belong to different genes. We also index the fasta file and extract genome sizes for subsequent steps.
 
+```shell
+$ Rscript ../../../Scripts/processGTF.R example.gtf
+$ samtools faidx example.fa
+$ cut -f1,2 example.fa.fai | sort -k1,1 > sizes.genome
+```
+
+#### preDRUID
 
 
 
