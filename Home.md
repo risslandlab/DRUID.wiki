@@ -21,5 +21,4 @@ For a detailed walkthrough of a complete analysis check out [[Complete_analysis]
 
 #### References
 
-* Lugowski, A., Nicholson, B. and Rissland, O. S. (2017) ‘DRUID: A pipeline for reproducible transcriptome-wide measurements of mRNA stability’, bioRxiv. Available at: http://biorxiv.org/content/early/2017/06/12/149195.abstract.
-
+* Lugowski, A., Nicholson B., Rissland, O.S. 2017. “DRUID: A pipeline for reproducible transcriptome-wide measurements of mRNA stability”. bioRxiv doi: https://doi.org/10.1101/149195
