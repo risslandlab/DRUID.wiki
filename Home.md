@@ -16,9 +16,10 @@ otherwise unusable
 
 #### How to use DRUID?
 
-For detailed usage instructions check out the [[Walkthrough]].
+For usage instructions check out the [[Walkthrough]].
+For a detailed walkthrough of a complete analysis check out [[Complete_analysis]].
 
 #### References
 
-* TBA
+* Lugowski, A., Nicholson, B. and Rissland, O. S. (2017) ‘DRUID: A pipeline for reproducible transcriptome-wide measurements of mRNA stability’, bioRxiv. Available at: http://biorxiv.org/content/early/2017/06/12/149195.abstract.
 
