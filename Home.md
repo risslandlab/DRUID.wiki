@@ -16,8 +16,8 @@ otherwise unusable
 
 #### How to use DRUID?
 
-For usage instructions check out the [[Walkthrough]].
-For a detailed walkthrough of a complete analysis check out [[Complete analysis]].
+* For usage instructions check out the [[Walkthrough]].
+* For a detailed walkthrough of a complete analysis check out [[Complete analysis]].
 
 #### References
 
