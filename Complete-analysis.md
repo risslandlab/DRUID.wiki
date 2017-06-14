@@ -1,3 +1,5 @@
+# Complete analysis
+
 Though we have striven to make as few assumptions as possible about the steps and tools used to generate the prerequisite data for the use of DRUID, we present here a complete analysis (as done in our lab), including all setup work required to successfully process RNA-seq data.
 
 ## Description
