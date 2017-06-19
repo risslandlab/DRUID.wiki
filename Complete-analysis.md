@@ -16,3 +16,21 @@ For this example we will be analyzing a 4SU metabolic labeling time-course exper
 
 ## Step 0: Preparing the reference genome
 
+The prerequisites for this step include the twoBitToFa and genePredToGTF binaries from [kentUtils](https://github.com/ENCODE-DCC/kentUtils),
+
+```shell
+.
+├── Analysis
+│   └── HEK293_R1
+│       └── ...
+├── ExternalData
+│   ├── Genomes
+│   │   └── ...
+│   └── IndexedGenomes
+│       └── ...
+├── RawSequencingData
+│   └── HEK293_R1
+│       └── ...
+└── Scripts
+    └── Untitled Document
+```
