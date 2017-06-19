@@ -32,5 +32,5 @@ The prerequisites for this step include the twoBitToFa and genePredToGTF binarie
 │   └── HEK293_R1
 │       └── ...
 └── Scripts
-    └── Untitled Document
+    └── ...
 ```
