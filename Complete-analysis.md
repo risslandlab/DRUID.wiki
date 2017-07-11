@@ -100,5 +100,21 @@ Choose transcript with the longest exonic sequence as representative transcript.
 Rscript ../../../Scripts/processGTF.R hg38Bdm6Bce10.gtf
 samtools faidx hg38Bdm6Bce10.fa
 cut -f1,2 hg38Bdm6Bce10.fa.fai | sort -k1,1 > sizes.genome
+cd ../..
 ```
+
+Finally we need to index the genome using STAR.
+```shell
+mkdir IndexedGenomes && cd $_
+$ mkdir hg38dm6sacCer3_50 && cd $_
+$ STAR \
+  --runThreadN 8 \
+  --runMode genomeGenerate \
+  --genomeDir . \
+  --genomeFastaFiles ../../Genomes/hg38dm6sacCer3/hg38dm6sacCer3.fa \
+  --sjdbGTFfile ../../Genomes/hg38dm6sacCer3/hg38dm6sacCer3.gtf \
+  --genomeSAsparseD 2 \
+  --sjdbOverhang 50 >STAR_stdout_$(date +%F) 2> STAR_stderr_$(date +%F)
+```
+
 ## Step 1: Obtaining the RNA-seq data
