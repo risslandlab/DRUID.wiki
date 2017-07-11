@@ -58,4 +58,31 @@ sed -r 's/chr\S+/&h/g' < hg38.baseChromosomes.fa > hg38_baseChromosomes_label.fa
 cat hg38.baseChromosomes.gtf |\
   sed -r 's/(chr\S+)|(gene_id "[^"]+)|(transcript_id "[^"]+)|(exon_id "[^"]+)|(gene_name "[^"]+)/&h/g'>\
   hg38_baseChromosomes_label.gtf
+cd ..
+```
+
+Perform similar steps for both fly and yeast reference genomes.
+```shell
+# fly
+mkdir dm6 && cd $_
+wget http://hgdownload.soe.ucsc.edu/goldenPath/dm6/bigZips/dm6.2bit
+twoBitToFa dm6.2bit dm6.fa
+genePredToGtf -utr dm6 refGene dm6.gtf
+cat dm6.fa | ../../../Scripts/filterFasta.pl > dm6.baseChromosomes.fa
+cat dm6.gtf | grep -P "^chr[0-9A-Z]{1,2}\s" > dm6.baseChromosomes.gtf
+sed -r 's/chr\S+/&f/g' < dm6.baseChromosomes.fa > dm6_baseChromosomes_label.fa
+cat dm6.baseChromosomes.gtf |\
+  sed -r 's/(chr\S+)|(gene_id "[^"]+)|(transcript_id "[^"]+)|(exon_id "[^"]+)|(gene_name "[^"]+)/&f/g'>\
+  dm6_baseChromosomes_label.gtf
+cd ..
+
+# yeast
+mkdir sacCer3 && cd $_
+wget http://hgdownload.soe.ucsc.edu/goldenPath/sacCer3/bigZips/sacCer3.2bit
+twoBitToFa sacCer3.2bit sacCer3.fa
+genePredToGtf -utr sacCer3 sgdGene sacCer3.gtf
+sed -r 's/chr\S+/&y/g' < sacCer3.fa > sacCer3_label.fa
+cat sacCer3.gtf |\
+  sed -r 's/(chr\S+)|(gene_id "[^"]+)|(transcript_id "[^"]+)|(exon_id "[^"]+)|(gene_name "[^"]+)/&y/g'>\
+  sacCer3_label.gtf
 ```
