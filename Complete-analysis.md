@@ -18,18 +18,18 @@ The following directory structure is assumed:
 
 ```shell
 .
-├── Analysis # folder for all analyses
-│   └── HEK293_R1 # data set specific analysis folder
+├── Analysis  # folder for all analyses
+│   └── HEK293_R1  # data set specific analysis folder
 │       └── ...
 ├── ExternalData
-│   ├── Genomes
+│   ├── Genomes  # reference genome sequences and annotations
 │   │   └── ...
-│   └── IndexedGenomes
+│   └── IndexedGenomes  # STAR indexed reference genomes
 │       └── ...
 ├── RawSequencingData
 │   └── HEK293_R1
 │       └── ...
-└── Scripts
+└── Scripts  # All in-house scripts
     └── ...
 ```
 
