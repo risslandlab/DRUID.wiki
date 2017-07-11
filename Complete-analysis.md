@@ -37,8 +37,22 @@ The following directory structure is assumed:
 
 The prerequisites for this step include the twoBitToFa and genePredToGtf binaries from [kentUtils](https://github.com/ENCODE-DCC/kentUtils). 
 
-
+Prepare a directory for keeping reference genomes.
 ```shell
 mkdir -p ExternalData/Genomes && cd $_
-$ mkdir -p ExternalData/Genomes && cd $_
+```
+
+Obtain human reference genome.
+```shell
+mkdir hg38 && cd $_
+wget http://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.2bit
+twoBitToFa hg38.2bit hg38.fa
+genePredToGtf -utr hg38 refGene hg38.gtf
+```
+
+Additionally, for combining genomes in the future, modify the gtf and fasta files by appending an h
+to each field in the gtf and each chromosome reference in the fasta file.
+```shell
+sed -r 's/chr\S+/&h/g' < hg38.fa > hg38_label.fa
+cat hg38.gtf | sed -r 's/(chr\S+)|(gene_id "[^"]+)|(transcript_id "[^"]+)|(exon_id "[^"]+)|(gene_name "[^"]+)/&h/g' > hg38_label.gtf
 ```
