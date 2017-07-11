@@ -50,11 +50,12 @@ twoBitToFa hg38.2bit hg38.fa
 genePredToGtf -utr hg38 refGene hg38.gtf
 ```
 
-Additionally, for combining genomes in the future, modify the gtf and fasta files by appending an h
-to each field in the gtf and each chromosome reference in the fasta file.
+The standard gtf and fasta files contain references to additional chromosomes beyond the standard 22 + X/Y/M, so the files were filtered. Additionally, for combining genomes in the future, modify the gtf and fasta files by appending an 'h' to each field in the gtf and each chromosome reference in the fasta file.
 ```shell
-sed -r 's/chr\S+/&h/g' < hg38.fa > hg38_label.fa
-cat hg38.gtf |\
+cat hg38.fa | ../../../Scripts/filterFasta.pl > hg38.baseChromosomes.fa
+cat hg38.gtf | grep -P "^chr[0-9A-Z]{1,2}\s" > hg38.baseChromosomes.gtf
+sed -r 's/chr\S+/&h/g' < hg38.baseChromosomes.fa > hg38_baseChromosomes_label.fa
+cat hg38.baseChromosomes.gtf |\
   sed -r 's/(chr\S+)|(gene_id "[^"]+)|(transcript_id "[^"]+)|(exon_id "[^"]+)|(gene_name "[^"]+)/&h/g'>\
-  hg38_label.gtf
+  hg38_baseChromosomes_label.gtf
 ```
