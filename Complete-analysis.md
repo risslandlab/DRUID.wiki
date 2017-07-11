@@ -6,8 +6,8 @@ Though we have striven to make as few assumptions as possible about the steps an
 
 For this example we will be analyzing a 4SU metabolic labeling time-course experiment performed with HEK293 cells. Additionally, 4SU-labeled _Drosophila melanogaster_ and unlabeled _Saccharomyces cerevisiae_ RNA were spiked into each sample. We will therefore be mapping reads to a combined reference genomes. Briefly, the steps we will be covering include:
 
-0. Preparing the reference genome
-1. Obtaining the RNA-seq data
+0. [Preparing the reference genome](#preparing_the_reference_genome)
+1. [Obtaining the RNA-seq data](#obtaining_the_rna-seq_data)
 2. Preprocessing the RNA-seq data
 3. Aligning reads to genome
 4. Quantifying gene expression with HTSeq
@@ -101,3 +101,4 @@ Rscript ../../../Scripts/processGTF.R hg38Bdm6Bce10.gtf
 samtools faidx hg38Bdm6Bce10.fa
 cut -f1,2 hg38Bdm6Bce10.fa.fai | sort -k1,1 > sizes.genome
 ```
+## Step 1: Obtaining the RNA-seq data
