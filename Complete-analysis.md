@@ -54,5 +54,8 @@ Additionally, for combining genomes in the future, modify the gtf and fasta file
 to each field in the gtf and each chromosome reference in the fasta file.
 ```shell
 sed -r 's/chr\S+/&h/g' < hg38.fa > hg38_label.fa
-cat hg38.gtf | sed -r 's/(chr\S+)|(gene_id "[^"]+)|(transcript_id "[^"]+)|(exon_id "[^"]+)|(gene_name "[^"]+)/&h/g' > hg38_label.gtf
+cat hg38.gtf |\
+sed -r 's/(chr\S+)|(gene_id "[^"]+)|(transcript_id "[^"]+)|(exon_id "[^"
+]+)|(gene_name "[^"]+)/&h/g'>\
+hg38_label.gtf
 ```
