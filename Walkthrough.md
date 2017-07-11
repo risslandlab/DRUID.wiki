@@ -25,7 +25,7 @@ The use of this script is not a requirement, however, any gtf used should confor
 
 #### preDRUID
 
-Once the above steps are completed four shell variables need to be set and exported:
+Once the above steps are completed five shell variables need to be set and exported:
 
 Variable | Description
 -------- | -----------
@@ -33,8 +33,10 @@ GTF_NO_EXON | path to gtf with exonic coordinates (preferably the one generated 
 GTF_INTRON | path to gtf with intronic coordinates (preferably the one generated using [processGTF.R](https://github.com/risslandlab/DRUID/blob/master/processGTF.R)
 GENOME_SIZES | path to table of genome sizes created above
 BAM_PATH | path to directory containing bam files
+GENOME_SIZES | path to a tsv of chromosome sizes
 
 Once the variables are set the preDRUID script can be run without any parameters:
+
 
 ```shell
 $ path/to/DRUID/preDRUID.sh
