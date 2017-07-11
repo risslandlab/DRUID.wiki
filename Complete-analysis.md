@@ -14,23 +14,27 @@ For this example we will be analyzing a 4SU metabolic labeling time-course exper
 5. Quantifying gene expression with an alternate method
 6. Running DRUID analysis
 
-## Step 0: Preparing the reference genome
-
-The prerequisites for this step include the twoBitToFa and genePredToGtf binaries from [kentUtils](https://github.com/ENCODE-DCC/kentUtils),
+The following directory structure is assumed:
 
 ```shell
 .
-├── Analysis
-│   └── HEK293_R1
-│       └── ...
+├── Analysis # folder for all analyses
+│   └── HEK293_R1 # data set specific analysis folder
+│       └── ...
 ├── ExternalData
-│   ├── Genomes
-│   │   └── ...
-│   └── IndexedGenomes
-│       └── ...
+│   ├── Genomes
+│   │   └── ...
+│   └── IndexedGenomes
+│       └── ...
 ├── RawSequencingData
-│   └── HEK293_R1
-│       └── ...
+│   └── HEK293_R1
+│       └── ...
 └── Scripts
     └── ...
 ```
+
+
+
+## Step 0: Preparing the reference genome
+
+The prerequisites for this step include the twoBitToFa and genePredToGtf binaries from [kentUtils](https://github.com/ENCODE-DCC/kentUtils),
