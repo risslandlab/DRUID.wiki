@@ -18,11 +18,11 @@ The following directory structure is assumed:
 
 ```shell
 .
-├── Analysis  # folder for all analyses
-│   └── HEK293_R1  # data set specific analysis folder
+├── Analysis  # Directory for all analyses
+│   └── HEK293_R1  # Data set specific analysis folder
 │       └── ...
 ├── ExternalData
-│   ├── Genomes  # reference genome sequences and annotations
+│   ├── Genomes  # Reference genome sequences and annotations
 │   │   └── ...
 │   └── IndexedGenomes  # STAR indexed reference genomes
 │       └── ...
@@ -33,8 +33,12 @@ The following directory structure is assumed:
     └── ...
 ```
 
-
-
 ## Step 0: Preparing the reference genome
 
-The prerequisites for this step include the twoBitToFa and genePredToGtf binaries from [kentUtils](https://github.com/ENCODE-DCC/kentUtils),
+The prerequisites for this step include the twoBitToFa and genePredToGtf binaries from [kentUtils](https://github.com/ENCODE-DCC/kentUtils). 
+
+
+```shell
+mkdir -p ExternalData/Genomes && cd $_
+$ mkdir -p ExternalData/Genomes && cd $_
+```
