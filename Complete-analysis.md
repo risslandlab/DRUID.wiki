@@ -106,8 +106,8 @@ cd ../..
 Finally we need to index the genome using STAR.
 ```shell
 mkdir IndexedGenomes && cd $_
-$ mkdir hg38dm6sacCer3_50 && cd $_
-$ STAR \
+mkdir hg38dm6sacCer3_50 && cd $_
+STAR \
   --runThreadN 8 \
   --runMode genomeGenerate \
   --genomeDir . \
