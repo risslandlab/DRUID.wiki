@@ -103,7 +103,8 @@ cut -f1,2 hg38Bdm6Bce10.fa.fai | sort -k1,1 > sizes.genome
 cd ../..
 ```
 <details>
-  <summary>process_GTF.R</summary>
+<summary>process_GTF.R</summary>
+<p>
 ```R
 #!/usr/bin/env Rscript
 
@@ -215,6 +216,7 @@ export(
   format='gtf'
 )
 ```
+</p>
 </details>
 
 Finally we need to index the genome using STAR.
