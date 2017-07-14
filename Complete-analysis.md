@@ -106,7 +106,6 @@ cd ../..
 <summary>process_GTF.R</summary>
 <p>
 ---
-```R
 #!/usr/bin/env Rscript
 
 args = commandArgs(trailingOnly=TRUE)
@@ -216,7 +215,6 @@ export(
   sub("\\.gtf$", ".introns.gtf", gtf, perl=TRUE),
   format='gtf'
 )
-```
 ---
 </p>
 </details>
