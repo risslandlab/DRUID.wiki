@@ -104,8 +104,7 @@ cd ../..
 ```
 <details>
 <summary>process_GTF.R</summary>
-<p>
----
+<code>
 #!/usr/bin/env Rscript
 
 args = commandArgs(trailingOnly=TRUE)
@@ -215,8 +214,7 @@ export(
   sub("\\.gtf$", ".introns.gtf", gtf, perl=TRUE),
   format='gtf'
 )
----
-</p>
+</code>
 </details>
 
 Finally we need to index the genome using STAR.
