@@ -105,6 +105,7 @@ cd ../..
 <details>
 <summary>process_GTF.R</summary>
 <p>
+---
 ```R
 #!/usr/bin/env Rscript
 
@@ -216,6 +217,7 @@ export(
   format='gtf'
 )
 ```
+---
 </p>
 </details>
 
