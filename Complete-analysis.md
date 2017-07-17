@@ -176,7 +176,7 @@ source setVars.sh
 
 ## Step 3: Aligning reads to genome
 
-Because we set the variables in the previous step, a couple scripts: [batch_STAR.sh](link) and [STAR2BAM.sh](link), do all the required work for this step.
+Because we set the variables in the previous step, a couple scripts: [batch_STAR.sh](https://github.com/risslandlab/DRUID/blob/master/Scripts/batch_STAR.sh) and [STAR2BAM.sh](https://github.com/risslandlab/DRUID/blob/master/Scripts/STAR2BAM.sh), do all the required work for this step.
 
 ```shell
 ../../Scripts/batch_STAR.sh data.files.trimmed.txt
