@@ -151,6 +151,10 @@ mkdir FastQC
 fastqc --outdir FastQC --threads 8 $(cat data.files.txt)
 ```
 
+``` shell
+../../Scripts/batch_Trimmomatic.sh data.files.txt 
+find ${PWD}/TrimmedReads/ -iname "*.fastq.gz" > data.files.trimmed.txt
+```
 
 
 ## Step 3: Aligning reads to genome
