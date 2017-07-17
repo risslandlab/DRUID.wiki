@@ -151,6 +151,8 @@ mkdir FastQC
 fastqc --outdir FastQC --threads 8 $(cat data.files.txt)
 ```
 
+Assuming the data files are OK, we can trim them for quality can clip adapters with [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic). The [batch_Trimmomatic.sh](link) script does make some assumptions about location of the Trimmomatic directory, however, it can be easily edited.
+
 ``` shell
 ../../Scripts/batch_Trimmomatic.sh data.files.txt 
 find ${PWD}/TrimmedReads/ -iname "*.fastq.gz" > data.files.trimmed.txt
