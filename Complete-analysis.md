@@ -97,13 +97,13 @@ cat ../hg38/hg38_baseChromosomes_label.gtf ../dm6/dm6_baseChromosomes_label.gtf 
 
 Choose transcript with the longest exonic sequence as representative transcript. Use corresponding introns unless they overlap with any other exon.
 ```shell
-Rscript ../../../Scripts/[processGTF.R](https://github.com/risslandlab/DRUID/blob/master/Scripts/process_GTF.R) hg38Bdm6Bce10.gtf
+Rscript ../../../Scripts/processGTF.R hg38Bdm6Bce10.gtf
 samtools faidx hg38Bdm6Bce10.fa
 cut -f1,2 hg38Bdm6Bce10.fa.fai | sort -k1,1 > sizes.genome
 cd ../..
 ```
 
-Finally we need to index the genome using STAR.
+The [processGTF.R](https://github.com/risslandlab/DRUID/blob/master/Scripts/process_GTF.R) script is in the Scripts directory of the DRUID repository. Finally we need to index the genome using STAR.
 ```shell
 mkdir IndexedGenomes && cd $_
 mkdir hg38dm6sacCer3_50 && cd $_
