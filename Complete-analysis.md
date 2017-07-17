@@ -158,7 +158,7 @@ Assuming the data files are OK, we can trim them for quality can clip adapters w
 find ${PWD}/TrimmedReads/ -iname "*.fastq.gz" > data.files.trimmed.txt
 ```
 
-Let's set some variables...
+A lot of the scripts that follow reference the same files. To reduce the amount of typing, especially if the analysis needs to be rerun, we create a short script that sets some variable.
 
 ```shell
 cat > setVars.sh
