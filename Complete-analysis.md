@@ -119,11 +119,22 @@ STAR \
 
 ## Step 1: Obtaining the RNA-seq data
 
-The data will be available from [NCBI](https://www.ncbi.nlm.nih.gov/sra) soon.
+The data will be available from [NCBI](https://www.ncbi.nlm.nih.gov/sra) soon. The pipeline assumes that the RNA-seq data is in gzipped fastq format. Specifically, the tutorial expects the following data structure once data is obtained:
+
+```shell
+├── RawSequencingData
+    └── HEK293_R1
+        └── HEK293_R1_01.fastq.gz
+        └── HEK293_R1_02.fastq.gz
+        └── HEK293_R1_04.fastq.gz
+        └── HEK293_R1_08.fastq.gz
+        └── HEK293_R1_12.fastq.gz
+        └── HEK293_R1_24.fastq.gz
+```
 
 ## Step 2: Preprocessing the RNA-seq data
 
-blah
+
 
 ## Step 3: Aligning reads to genome
 
