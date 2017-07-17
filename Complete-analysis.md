@@ -11,8 +11,8 @@ For this example we will be analyzing a 4SU metabolic labeling time-course exper
 2. [Preprocessing the RNA-seq data](#step-2-preprocessing-the-rna-seq-data)
 3. [Aligning reads to genome](#step-3-aligning-reads-to-genome)
 4. [Quantifying gene expression with HTSeq](#step-4-quantifying-gene-expression-with-htseq)
-5. [Quantifying gene expression with an alternate method](#step-5-quantifying-gene-expression-with-an-alternative-method)
-6. [Running DRUID analysis](#step-6-runnng-druid-analysis)
+5. [Quantifying gene expression with an alternate method](#step-5-quantifying-gene-expression-with-an-alternate-method)
+6. [Running DRUID analysis](#step-6-running-druid-analysis)
 
 The following directory structure is assumed:
 
