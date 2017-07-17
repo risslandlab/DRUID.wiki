@@ -161,15 +161,15 @@ find ${PWD}/TrimmedReads/ -iname "*.fastq.gz" > data.files.trimmed.txt
 Let's set some variables...
 
 ```shell
-$ cat > setVars.sh
+cat > setVars.sh
 export DATA=${PWD}/TrimmedReads/
-export GENOME=${PWD}/../../ExternalData/IndexedGenomes/hg38Bdm6BsacCer3_50/
-export FASTA=${PWD}/../../ExternalData/Genomes/hg38Bdm6BsacCer3/hg38Bdm6BsacCer3.fa
-export GTF=${PWD}/../../ExternalData/Genomes/hg38Bdm6BsacCer3/hg38Bdm6BsacCer3.gtf
-export GTF_EXON=${PWD}/../../ExternalData/Genomes/hg38Bdm6BsacCer3/hg38Bdm6BsacCer3.exons.gtf
-export GTF_INTRON=${PWD}/../../ExternalData/Genomes/hg38Bdm6BsacCer3/hg38Bdm6BsacCer3.introns.gtf
-export GTF_NO_EXON=${PWD}/../../ExternalData/Genomes/hg38Bdm6BsacCer3/hg38Bdm6BsacCer3.exons.no.gtf
-export GENOME_SIZES=${PWD}/../../ExternalData/Genomes/hg38Bdm6BsacCer3/sizes.genome
+export GENOME=${PWD}/../../ExternalData/IndexedGenomes/hg38dm6sacCer3_50/
+export FASTA=${PWD}/../../ExternalData/Genomes/hg38dm6sacCer3/hg38dm6sacCer3.fa
+export GTF=${PWD}/../../ExternalData/Genomes/hg38dm6sacCer3/hg38dm6sacCer3.gtf
+export GTF_EXON=${PWD}/../../ExternalData/Genomes/hg38dm6sacCer3/hg38dm6sacCer3.exons.gtf
+export GTF_INTRON=${PWD}/../../ExternalData/Genomes/hg38dm6sacCer3/hg38dm6sacCer3.introns.gtf
+export GTF_NO_EXON=${PWD}/../../ExternalData/Genomes/hg38dm6sacCer3/hg38dm6sacCer3.exons.no.gtf
+export GENOME_SIZES=${PWD}/../../ExternalData/Genomes/hg38dm6sacCer3/sizes.genome
 EOF  # press Ctrl^D
 source setVars.sh
 ```
