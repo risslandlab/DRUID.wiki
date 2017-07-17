@@ -176,7 +176,12 @@ source setVars.sh
 
 ## Step 3: Aligning reads to genome
 
-blah 
+Because we set the variables in the previous step, a couple scripts: [batch_STAR.sh](link) and [STAR2BAM.sh](link), do all the required work for this step.
+
+```shell
+../../Scripts/batch_STAR.sh data.files.trimmed.txt
+../../Scripts/STAR2BAM.sh
+```
 
 ## Step 4: Quantifying gene expression with HTSeq
 
