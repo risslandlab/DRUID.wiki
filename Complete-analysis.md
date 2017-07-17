@@ -33,6 +33,8 @@ The following directory structure is assumed:
     └── ...
 ```
 
+Lastly, this analysis was run on a computer with 8 threads and 32 GB of RAM.
+
 ## Step 0: Preparing the reference genome
 
 The prerequisites for this step include the twoBitToFa and genePredToGtf binaries from [kentUtils](https://github.com/ENCODE-DCC/kentUtils). 
@@ -115,6 +117,7 @@ STAR \
   --sjdbGTFfile ../../Genomes/hg38dm6sacCer3/hg38dm6sacCer3.gtf \
   --genomeSAsparseD 2 \
   --sjdbOverhang 50 >STAR_stdout_$(date +%F) 2> STAR_stderr_$(date +%F)
+cd ../../..
 ```
 
 ## Step 1: Obtaining the RNA-seq data
@@ -133,6 +136,20 @@ The data will be available from [NCBI](https://www.ncbi.nlm.nih.gov/sra) soon. T
 ```
 
 ## Step 2: Preprocessing the RNA-seq data
+
+Let's make and change into the analysis directory and prepare a file that specifies the path to the files we will be working on.
+
+```shell
+mkdir -p Analysis/HEK293_R1 && cd $_
+find ../../RawSequencingData/HEK293_R1 | grep fastq.gz$ > data.files.txt
+```
+
+Now can run [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) to check the quality of our libraries. Please refer to the website on how to interpret the results.
+
+```shell
+mkdir FastQC
+fastqc --outdir FastQC --threads 8 $(cat data.files.txt)
+```
 
 
 
