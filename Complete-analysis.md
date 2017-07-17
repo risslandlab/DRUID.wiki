@@ -8,11 +8,11 @@ For this example we will be analyzing a 4SU metabolic labeling time-course exper
 
 0. [Preparing the reference genome](#step-0-preparing-the-reference-genome)
 1. [Obtaining the RNA-seq data](#step-1-obtaining-the-rna-seq-data)
-2. Preprocessing the RNA-seq data
-3. Aligning reads to genome
-4. Quantifying gene expression with HTSeq
-5. Quantifying gene expression with an alternate method
-6. Running DRUID analysis
+2. [Preprocessing the RNA-seq data](#step-2-preprocessing-the-rna-seq-data)
+3. [Aligning reads to genome](#step-3-aligning-reads-to-genome)
+4. [Quantifying gene expression with HTSeq](#step-4-quantifying-gene-expression-with-htseq)
+5. [Quantifying gene expression with an alternate method](#step-5-quantifying-gene-expression-with-an-alternative-method)
+6. [Running DRUID analysis](#step-6-runnng-druid-analysis)
 
 The following directory structure is assumed:
 
@@ -118,3 +118,25 @@ STAR \
 ```
 
 ## Step 1: Obtaining the RNA-seq data
+
+The data will be available from [NCBI](https://www.ncbi.nlm.nih.gov/sra) soon.
+
+## Step 2: Preprocessing the RNA-seq data
+
+blah
+
+## Step 3: Aligning reads to genome
+
+blah 
+
+## Step 4: Quantifying gene expression with HTSeq
+
+blah
+
+## Step 5: Quantifying gene expression with an alternate method
+
+blah
+
+## Step 6: Running DRUID analysis
+
+blah
