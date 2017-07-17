@@ -158,6 +158,22 @@ Assuming the data files are OK, we can trim them for quality can clip adapters w
 find ${PWD}/TrimmedReads/ -iname "*.fastq.gz" > data.files.trimmed.txt
 ```
 
+Let's set some variables...
+
+```shell
+$ cat > setVars.sh
+export DATA=${PWD}/TrimmedReads/
+export GENOME=${PWD}/../../ExternalData/IndexedGenomes/hg38Bdm6BsacCer3_50/
+export FASTA=${PWD}/../../ExternalData/Genomes/hg38Bdm6BsacCer3/hg38Bdm6BsacCer3.fa
+export GTF=${PWD}/../../ExternalData/Genomes/hg38Bdm6BsacCer3/hg38Bdm6BsacCer3.gtf
+export GTF_EXON=${PWD}/../../ExternalData/Genomes/hg38Bdm6BsacCer3/hg38Bdm6BsacCer3.exons.gtf
+export GTF_INTRON=${PWD}/../../ExternalData/Genomes/hg38Bdm6BsacCer3/hg38Bdm6BsacCer3.introns.gtf
+export GTF_NO_EXON=${PWD}/../../ExternalData/Genomes/hg38Bdm6BsacCer3/hg38Bdm6BsacCer3.exons.no.gtf
+export GENOME_SIZES=${PWD}/../../ExternalData/Genomes/hg38Bdm6BsacCer3/sizes.genome
+EOF  # press Ctrl^D
+source setVars.sh
+```
+
 ## Step 3: Aligning reads to genome
 
 blah 
