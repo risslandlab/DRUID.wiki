@@ -183,14 +183,30 @@ Because we set the variables in the previous step, a couple scripts: [batch_STAR
 ../../Scripts/STAR2BAM.sh
 ```
 
+The above steps should run STAR and then move the resulting bam files to a single directory. We then set the path to that directory as a variable for subsequent steps.
+
+```shell
+export BAM=$PWD/BAM
+```
+
+
 ## Step 4: Quantifying gene expression with HTSeq
 
-blah
+```shell
+../../Scripts/batch_htseq_parallel_exons_introns.sh
+cd htseq_exons_introns
+../../../Scripts/htseqGeneCountsMerge.pl
+cd ..
+```
 
 ## Step 5: Quantifying gene expression with an alternate method
 
-blah
+```shell
+../../Scripts/coverage_parallel.sh
+```
 
 ## Step 6: Running DRUID analysis
 
-blah
+```R
+ToDo
+```
