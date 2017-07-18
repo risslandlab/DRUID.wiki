@@ -202,7 +202,7 @@ cd ..
 
 ## Step 5: Quantifying gene expression with an alternate method
 
-Though htseq-count is capable of quantifying reads that map to introns we wanted some more control over how overlapping features, as well as reads spanning exon-intron boundaries are handled so we developed an alternate means quantifying reads mapping to introns. The method we developed is contained with the [preDRUID.sh](https://github.com/risslandlab/DRUID/blob/master/preDRUID.sh) script. Briefly the script used various tools from the [bedtools](http://bedtools.readthedocs.io/en/latest/) suite to determine intersections of mapped reads and features. 
+Though htseq-count is capable of quantifying reads that map to introns we wanted some more control over how overlapping features, as well as reads spanning exon-intron boundaries are handled so we developed an alternate means quantifying reads mapping to introns. The method we developed is contained within the [preDRUID.sh](https://github.com/risslandlab/DRUID/blob/master/preDRUID.sh) script. Briefly the script used various tools from the [bedtools](http://bedtools.readthedocs.io/en/latest/) suite to determine the intersection of mapped reads and features. 
 
 ```shell
 ../../Scripts/preDRUID.sh
