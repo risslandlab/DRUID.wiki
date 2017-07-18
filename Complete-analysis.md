@@ -191,7 +191,7 @@ export BAM=$PWD/BAM
 
 ## Step 4: Quantifying gene expression with HTSeq
 
-[htseq-count](http://htseq.readthedocs.io/en/release_0.9.0/count.html?highlight=htseq-count) is a script that's part of the Python package HTSeq that quantifies reads mapping to specific features. The wrapper script [batch_htseq_parallel_exons_introns.sh](https://github.com/risslandlab/DRUID/blob/master/Scripts/batch_htseq_parallel_exons_introns.sh) use htseq-count to quantify reads mapping to exons and introns at the gene level and uses [GNU Parallel](https://www.gnu.org/software/parallel/) to speed up the process. The Perl script [htseqGeneCountsMerge.pl](https://github.com/risslandlab/DRUID/blob/master/Scripts/htseqGeneCountsMerge.pl) merges the multiple files results into a single table. 
+[htseq-count](http://htseq.readthedocs.io/en/release_0.9.0/count.html?highlight=htseq-count) is a script that's part of the Python package HTSeq and quantifies reads mapping to specific features. The wrapper script [batch_htseq_parallel_exons_introns.sh](https://github.com/risslandlab/DRUID/blob/master/Scripts/batch_htseq_parallel_exons_introns.sh) use htseq-count to quantify reads mapping to exons and introns at the gene level and uses [GNU Parallel](https://www.gnu.org/software/parallel/) to speed up the process. The Perl script [htseqGeneCountsMerge.pl](https://github.com/risslandlab/DRUID/blob/master/Scripts/htseqGeneCountsMerge.pl) merges the multiple result files into a single table. 
 
 ```shell
 ../../Scripts/batch_htseq_parallel_exons_introns.sh
@@ -201,6 +201,8 @@ cd ..
 ```
 
 ## Step 5: Quantifying gene expression with an alternate method
+
+Though htseq-count is capable of quantifying reads that map to introns we wanted some more control over how overlapping features, as well as reads spanning exon-intron boundaries are handled so we developed an alternate means quantifying reads mapping to introns. The method we developed is contained with the [preDRUID.sh](https://github.com/risslandlab/DRUID/blob/master/preDRUID.sh) script. 
 
 ```shell
 ../../Scripts/preDRUID.sh
