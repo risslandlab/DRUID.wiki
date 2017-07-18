@@ -181,9 +181,10 @@ Because we set the variables in the previous step, a couple scripts: [batch_STAR
 ```shell
 ../../Scripts/batch_STAR.sh data.files.trimmed.txt
 ../../Scripts/STAR2BAM.sh
+../../STARlogs.sh
 ```
 
-The above steps should run STAR which maps reads to the reference genome, and then move the resulting bam files to a single directory. We then set the path to that directory as a variable for subsequent steps.
+The above steps should run STAR which maps reads to the reference genome, and then move the resulting bam files to a single directory. They also extract and consolidate some of the mapping statistics in a single Logs directory. We then set the path to that directory as a variable for subsequent steps.
 
 ```shell
 export BAM=$PWD/BAM
