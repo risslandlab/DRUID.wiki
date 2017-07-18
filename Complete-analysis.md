@@ -208,6 +208,8 @@ Though htseq-count is capable of quantifying reads that map to introns we wanted
 ../../Scripts/preDRUID.sh
 ```
 
+This should create a folder called intersect in the present working directory. The folder will contain numerous csv files which will be merged together at a subsequent step.
+
 ## Step 6: Running DRUID analysis
 
 ```R
