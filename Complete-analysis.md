@@ -183,14 +183,15 @@ Because we set the variables in the previous step, a couple scripts: [batch_STAR
 ../../Scripts/STAR2BAM.sh
 ```
 
-The above steps should run STAR and then move the resulting bam files to a single directory. We then set the path to that directory as a variable for subsequent steps.
+The above steps should run STAR which maps reads to the reference genome, and then move the resulting bam files to a single directory. We then set the path to that directory as a variable for subsequent steps.
 
 ```shell
 export BAM=$PWD/BAM
 ```
 
-
 ## Step 4: Quantifying gene expression with HTSeq
+
+[htseq-count](http://htseq.readthedocs.io/en/release_0.9.0/count.html?highlight=htseq-count) is a script that's part of the Python package HTSeq that quantifies reads mapping to specific features. The wrapper script [batch_htseq_parallel_exons_introns.sh](https://github.com/risslandlab/DRUID/blob/master/Scripts/batch_htseq_parallel_exons_introns.sh) use htseq-count to quantify reads mapping to exons and introns at the gene level and uses [GNU Parallel](https://www.gnu.org/software/parallel/) to speed up the process. The Perl script [htseqGeneCountsMerge.pl](https://github.com/risslandlab/DRUID/blob/master/Scripts/htseqGeneCountsMerge.pl) merges the multiple files results into a single table. 
 
 ```shell
 ../../Scripts/batch_htseq_parallel_exons_introns.sh
