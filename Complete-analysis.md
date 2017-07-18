@@ -208,9 +208,11 @@ Though htseq-count is capable of quantifying reads that map to introns we wanted
 ../../Scripts/preDRUID.sh
 ```
 
-This should create a folder called intersect in the present working directory. The folder will contain numerous csv files which will be merged together at a subsequent step.
+This should create a folder called intersect in the present working directory. The folder will contain numerous csv files which will be merged together at a subsequent step. The script does use /dev/shm for the storage of temporary files in memory. The directory used for the storage of temporary files can be changed, however, runtimes can be affected as a result.
 
 ## Step 6: Running DRUID analysis
+
+Once the above steps have been completed the final steps take place in an interactive R session. Open R and run all the code in [DRUID.R](https://github.com/risslandlab/DRUID/blob/master/DRUID.R) up to, but not including, the example section. The following steps can then be run to determine half-lives for the tutorial data.
 
 ```R
 ToDo
