@@ -144,7 +144,7 @@ mkdir -p Analysis/HEK293_R1 && cd $_
 find ../../RawSequencingData/HEK293_R1 | grep fastq.gz$ > data.files.txt
 ```
 
-Now can run [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) to check the quality of our libraries. Please refer to the website on how to interpret the results.
+Now we can run [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) to check the quality of our libraries. Please refer to the website on how to interpret the results.
 
 ```shell
 mkdir FastQC
