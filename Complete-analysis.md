@@ -202,7 +202,7 @@ cd ..
 ## Step 5: Quantifying gene expression with an alternate method
 
 ```shell
-../../Scripts/coverage_parallel.sh
+../../Scripts/preDRUID.sh
 ```
 
 ## Step 6: Running DRUID analysis
