@@ -93,8 +93,8 @@ cd ..
 Create a single reference genome by merging different species together.
 ```shell
 mkdir hg38dm6ce10 && cd $_
-cat ../hg38/hg38_baseChromosomes_label.fa ../dm6/dm6_baseChromosomes_label.fa ../ce10/ce10_label.fa > hg38Bdm6Bce10.fa
-cat ../hg38/hg38_baseChromosomes_label.gtf ../dm6/dm6_baseChromosomes_label.gtf ../ce10/ce10_label.gtf > hg38Bdm6Bce10.gtf
+cat ../hg38/hg38_baseChromosomes_label.fa ../dm6/dm6_baseChromosomes_label.fa ../sacCer3/sacCer3_label.fa > hg38dm6sacCer3.fa
+cat ../hg38/hg38_baseChromosomes_label.gtf ../dm6/dm6_baseChromosomes_label.gtf ../sacCer3/sacCer3_label.gtf > hg38dm6sacCer3.gtf
 ```
 
 Choose transcript with the longest exonic sequence as representative transcript. Use corresponding introns unless they overlap with any other exon.
