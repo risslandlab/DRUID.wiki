@@ -216,5 +216,81 @@ This should create a folder called intersect in the present working directory. T
 Once the above steps have been completed the final steps take place in an interactive R session. Open R and run all the code in [DRUID.R](https://github.com/risslandlab/DRUID/blob/master/DRUID.R) up to, but not including, the example section. The following steps can then be run to determine half-lives for the tutorial data.
 
 ```R
-ToDo
+# Gathering required data.
+
+htseq <- read.delim(
+  "htseq_exons_introns/combined_exon.txt",
+  stringsAsFactors = FALSE
+)
+
+# Table of exonic read counts. Row names are genes and column names are
+#   the different samples (time points).
+data.reads <- htseq[htseq$Organism=='h', -2]
+row.names(data.reads) <- data.reads$Gene
+data.reads$Gene <- NULL
+data.reads <- Filter(data.reads)
+
+# Table of spike-in read counts (not required for DRUID), similar in
+#   appearance to the previous table.
+spike.reads <- htseq[htseq$Organism=='f', -2]
+row.names(spike.reads) <- spike.reads$Gene
+spike.reads$Gene <- NULL
+spike.reads <- Filter(spike.reads)
+
+# Vector of library sizes e.g. can be obtained from STAR log files.
+STAR.logs <- read.delim(
+  "Logs/Logs.tsv",
+  header=FALSE, sep = " ",
+  col.names = c("Sample", "Input", "Unique", "Multi", "TooMany")
+)
+library.sizes <- STAR.logs$Unique
+
+
+# Read preDruid results, hopefully the only csvs present in the directory
+csvs <- dir("./intersect", pattern = "csv$", full.names = TRUE)  
+# Reorder the files so that they are in increasing time order, there are four
+#   files per timepoint, positive and negative strand for both exons and
+#   introns. The order of these four files should be consistent for each time-
+#   point.
+
+#csvs <- csvs[c(5:8, 13:24, 1:4, 9:12, 25:28)]  # no need to do it here
+
+# We will read in preDRUID results for exonic features for completeness, but we
+#   wont actually be using them.
+suffixes <- c(".1", ".2", ".4", ".8", ".12", ".24")
+exons.negative.strand <- ExtractAndMerge(csvs, 4, 0, suffixes = suffixes)
+exons.positive.strand <- ExtractAndMerge(csvs, 4, 1, suffixes = suffixes)
+exons.all <- rbind(exons.negative.strand, exons.positive.strand)
+
+# Read in and merge the preDRUID results for introns
+introns.negative.strand <- ExtractAndMerge(csvs, 4, 2, suffixes = suffixes)
+introns.positive.strand <- ExtractAndMerge(csvs, 4, 3, suffixes = suffixes)
+introns.all <- rbind(introns.negative.strand, introns.positive.strand)
+
+# Calculate half-lives
+
+# Standard spike-in method
+times <- c(1, 2, 4, 8, 12, 24)  # timepoints at which samples were collected
+data <- data.reads
+norm <- colSums(spike.reads)
+
+half.lives.spikeins <- LeaveOneOut(times, data, norm, HalfLives4SU)
+
+# DRUID
+times <- c(1, 2, 4, 8, 12, 24)  # timepoints at which samples were collected
+data <- data.reads
+# preDRUID results will contain information about reads mapping to all 
+#   organisms / spike-ins. We need to specify that we want only those
+#   corresponding to the organism under study.
+introns.human <- introns.all[introns.all$organism == "h", ]
+half.lives.DRUID <- DRUID(
+  x = times,
+  introns = introns.human,
+  data = data,
+  lib.sizes = library.sizes,
+  path = "DRUID.replicate.1",
+  kmeans.seed = 42
+)
+
+# Downstream analysis ...
 ```
