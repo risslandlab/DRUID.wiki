@@ -187,7 +187,7 @@ Because we set the variables in the previous step, a couple scripts: [batch_STAR
 The above steps should run STAR which maps reads to the reference genome, and then move the resulting bam files to a single directory. They also extract and consolidate some of the mapping statistics in a single Logs directory. We then set the path to that directory as a variable for subsequent steps.
 
 ```shell
-export BAM=$PWD/BAM
+export BAM_PATH=$PWD/BAM
 ```
 
 ## Step 4: Quantifying gene expression with HTSeq
